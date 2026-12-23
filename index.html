@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en"><head><!--The MIT License
+
+Copyright © 2010-2025 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#020308">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230c1211'/><path d='M12 31L32 14l20 17v21H38V38H26v14H12z' fill='%23f5d99f'/></svg>">
+<title>The House Â· Interactive 3D Walkthrough</title>
+<meta name="description" content="Walk through a photorealistic 3D apartment suspended in deep space, with real baked lighting, working doors, wall light switches, mirrors and flashlight.">
+<meta property="og:title" content="The House Â· Interactive 3D Walkthrough">
+<meta property="og:description" content="Explore the furnished apartment in 3D on desktop or mobileâ€”working doors, per-room wall light switches, flashlight and NASA Gaia stars outside.">
+<meta property="og:image" content="https://sha-git-dev.github.io/the-house-3d/cover.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{margin:0;padding:0;width:100%;height:100%;height:100dvh;overflow:hidden;background:#020308;color:#fffefa;font:15px "Segoe UI",system-ui,-apple-system,sans-serif;overscroll-behavior:none}
+canvas,#cover{width:100vw;height:100vh;height:100dvh;display:block;position:fixed;inset:0}
+canvas{outline:none;touch-action:none}
+#cover{object-fit:cover;filter:brightness(.55) blur(2px);transform:scale(1.03);z-index:3}
+#loader{position:fixed;z-index:4;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;pointer-events:none}
+.card{width:min(420px,92vw);padding:22px 24px;background:#0e1514eb;border:1px solid #ffffff2a;border-radius:14px;box-shadow:0 18px 60px #000b;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.card small{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#f5d99f;font-weight:600}
+.card h2{font:26px Georgia,serif;margin:6px 0 12px;color:#fffefa}
+#status{font-size:13.5px;color:#d6e0dc;margin-bottom:10px;line-height:1.4}
+.track{height:7px;border-radius:99px;background:#ffffff1c;overflow:hidden}
+#bar{height:100%;width:2%;background:linear-gradient(90deg,#e9c67f,#fff1cf);border-radius:99px;transition:width .18s ease-out}
+.meta{display:flex;justify-content:space-between;font-size:12px;color:#9eb0a9;margin-top:8px}
+[hidden]{display:none!important}
+#top,#help,#point,#action,#controls{position:fixed;pointer-events:none;text-shadow:0 1px 5px #0009}
+#top{left:0;top:0;right:0;padding:calc(22px + env(safe-area-inset-top)) calc(28px + env(safe-area-inset-left));background:linear-gradient(to bottom,#0a0e0db8 0%,#0a0e0d48 55%,transparent 100%);height:125px}
+small{font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:600;color:#faf5e4}
+h1{font:30px Georgia,serif;margin:6px 0}
+#controls{right:calc(20px + env(safe-area-inset-right));top:calc(20px + env(safe-area-inset-top));display:flex;gap:8px;pointer-events:auto;z-index:2}
+button{border:1px solid #ffffff52;color:inherit;cursor:pointer;border-radius:8px;background:#131a18b8;font:inherit;padding:9px 14px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+@media(hover:hover){button:hover{background:#fff3df;color:#162620}}
+button:focus-visible{outline:2px solid #f5d99f;outline-offset:1px}
+#point,#help,#action{left:50%;transform:translateX(-50%)}
+#help{bottom:calc(20px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 16px;padding:11px 16px;background:#111918c7;border:1px solid #ffffff28;border-radius:10px;white-space:nowrap;font-size:13px;width:max-content;max-width:96vw}
+#point{top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:100%;background:#ffffffd8;box-shadow:0 0 4px 1px #0008;transition:width .12s,height .12s,margin .12s,background .12s,border-color .12s}
+#point.hover-sw{width:16px;height:16px;margin-top:-8px;background:transparent;border:2px solid #ffd97d;box-shadow:0 0 10px #ffbe4aaa}
+#point.hover-door{width:14px;height:14px;margin-top:-7px;background:transparent;border:2px solid #ffffffdd}
+#action{top:68%;padding:8px 14px;border-radius:8px;background:#111918e4;border:1px solid #ffffff22;white-space:nowrap;font-size:13.5px}
+kbd{font:600 12px "Segoe UI",system-ui;letter-spacing:1px;padding:2px 6px;margin-right:5px;border:1px solid #ffffff68;border-radius:4px;color:#ffecbb}
+#menu{position:fixed;right:calc(12px + env(safe-area-inset-right));top:calc(12px + env(safe-area-inset-top));bottom:calc(12px + env(safe-area-inset-bottom));background:#14211ff7;overflow:auto;border:1px solid #ffffff38;border-radius:12px;width:min(470px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:14px 16px;box-shadow:0 12px 72px #0008;z-index:5;touch-action:pan-y}
+#menu header{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+#menu h2{font:21px Georgia,serif;margin:0}
+#menu p{font-size:11.5px;line-height:1.42;color:#c2d0ca;margin:6px 0 8px}
+#places{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.place-row{display:flex;gap:3px;align-items:stretch}
+.place-row .jump{flex:1;text-align:left;font-size:12.5px;border-color:#ffffff19;padding:7px 7px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.place-row .jump[aria-current=true]{color:#151916;background:#f9e5bf}
+.place-row .jump span{font:10.5px monospace;opacity:.62;margin-right:5px}
+.place-row .sw{padding:0 9px;font-size:12px;border-color:#ffffff24;background:#26332e;color:#ffd97d;flex-shrink:0}
+.place-row .sw[aria-pressed=false]{background:#101514;color:#6c7b76;border-color:#ffffff12}
+#menu footer{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+#menu footer button{flex:1;min-width:95px;font-size:12.5px;padding:8px 8px}
+#lens,#heightctrl{display:flex;gap:10px;align-items:center;font-size:12.5px;border-top:1px solid #ffffff24;padding-top:9px;margin:10px 0 6px}
+#heightctrl{border-top:none;padding-top:0;margin:0 0 6px}
+#degrees,#heightval{min-width:46px;text-align:right;font-variant-numeric:tabular-nums}
+#fov,#eye{flex:1;min-width:40px;accent-color:#f9e5bf}
+#top,#help,#controls{transition:opacity .4s}
+.quiet #help,.quiet #controls,.quiet #top{opacity:0}
+body:not(.playing):not(.touch) #point{display:none}
+
+/* Mobile Touch Controls */
+#mobile-hud{display:none;position:fixed;inset:0;pointer-events:none;z-index:2}
+body.touch #mobile-hud{display:block}
+body.touch #help{display:none}
+#joy-pad{position:fixed;left:calc(22px + env(safe-area-inset-left));bottom:calc(24px + env(safe-area-inset-bottom));width:130px;height:130px;border-radius:50%;background:radial-gradient(circle,#ffffff18,#0d151488);border:1.5px solid #ffffff38;pointer-events:auto;touch-action:none;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+#joy-knob{width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff6dfdd,#d8c194aa);border:1.5px solid #fff8e8cc;box-shadow:0 4px 14px #0008;pointer-events:none}
+#m-actions{position:fixed;right:calc(18px + env(safe-area-inset-right));bottom:calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:flex-end;gap:10px;pointer-events:auto}
+.m-row{display:flex;gap:9px}
+.m-btn{min-width:54px;height:50px;padding:0 14px;border-radius:25px;font-size:13px;font-weight:600;border:1.5px solid #ffffff40;background:#101917c4;color:#fffefa;display:flex;align-items:center;justify-content:center;gap:5px;touch-action:manipulation}
+.m-btn:active{transform:scale(.95)}
+.m-btn.active{background:#f5d99fe0;color:#141b18;border-color:#fff5d6}
+#m-use{min-width:112px;height:52px;font-size:14px;background:#131f1dd4}
+#m-use.ready-sw{background:#ffd97de8;color:#141a17;border-color:#fff4c9;box-shadow:0 0 18px #ffbe4a66}
+#m-use.ready-door{background:#fff5e0e8;color:#141a17;border-color:#ffffff;box-shadow:0 0 16px #ffffff55}
+.m-hint{position:fixed;bottom:calc(8px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);font-size:11px;color:#ffffff8c;letter-spacing:.3px;pointer-events:none;white-space:nowrap}
+@media(max-width:730px){
+  #top{padding:calc(12px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-left));height:90px}
+  h1{font-size:21px;margin:3px 0}
+  #controls{top:calc(12px + env(safe-area-inset-top));right:calc(12px + env(safe-area-inset-right))}
+  #controls button{padding:7px 11px;font-size:13px}
+  #action{top:60%;font-size:12.5px}
+  #places{grid-template-columns:1fr}
+}
+@media(max-width:520px){
+  #joy-pad{width:112px;height:112px;left:calc(16px + env(safe-area-inset-left));bottom:calc(30px + env(safe-area-inset-bottom))}
+  #joy-knob{width:46px;height:46px}
+  #m-actions{right:calc(14px + env(safe-area-inset-right));bottom:calc(30px + env(safe-area-inset-bottom));gap:8px}
+  .m-row{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .m-btn{min-width:76px;height:44px;padding:0 10px;font-size:12.5px}
+  #m-crouch{grid-column:2}
+  #m-use{width:100%;height:46px;font-size:13.5px}
+  .m-hint{font-size:10.5px;bottom:calc(8px + env(safe-area-inset-bottom))}
+}
+@media(max-height:460px){
+  #joy-pad{width:108px;height:108px;bottom:14px;left:calc(14px + env(safe-area-inset-left))}
+  #joy-knob{width:44px;height:44px}
+  #m-actions{bottom:14px;right:calc(14px + env(safe-area-inset-right));gap:7px}
+  .m-btn{height:42px;min-width:48px;font-size:12px}
+  #m-use{height:44px;min-width:96px}
+  .m-hint{display:none}
+}
+</style></head><body>
+<canvas id="screen" tabindex="0" aria-label="Apartment walkthrough"></canvas>
+<img id="cover" alt="The House" src="cover.jpg">
+<div id="loader"><div class="card"><small>Interactive 3D Walkthrough</small><h2>The House</h2><div id="status">Opening the houseâ€¦</div><div class="track"><div id="bar"></div></div><div class="meta"><span>Desktop &amp; Mobile WebGL2</span><span id="pct">0%</span></div></div></div>
+<div id="ui" hidden>
+  <div id="top"><small>House &nbsp; / &nbsp; RT Space</small><h1 id="room"></h1></div>
+  <div id="controls"><button id="fullscreen" title="Fullscreen">Fullscreen</button><button id="rooms">Rooms &amp; Lights</button></div>
+  <div id="point"></div>
+  <div id="action" hidden></div>
+  <div id="help"><span id="start">Click to look around</span><span><kbd>WASD</kbd>Move</span><span><kbd>RMB</kbd>/<kbd>V</kbd>/Wheel Zoom</span><span><kbd>Q</kbd><kbd>Z</kbd>Height</span><span><kbd>E</kbd>/Click Switch &amp; Door</span><span><kbd>L</kbd>Room Light</span><span><kbd>F</kbd>Flashlight</span><span><kbd>M</kbd>Rooms</span></div>
+  <div id="mobile-hud">
+    <div id="joy-pad"><div id="joy-knob"></div></div>
+    <div id="m-actions">
+      <div class="m-row">
+        <button class="m-btn" id="m-crouch" title="Crouch">Crouch</button>
+        <button class="m-btn" id="m-light" title="Room light">ðŸ’¡ Light</button>
+        <button class="m-btn" id="m-flash" title="Flashlight">ðŸ”¦ Flash</button>
+      </div>
+      <button class="m-btn" id="m-use">Use</button>
+    </div>
+    <div class="m-hint">Drag right side to look Â· Pinch to zoom Â· Tap doors &amp; switches</div>
+  </div>
+</div>
+<aside id="menu" hidden>
+  <header><h2>Rooms &amp; Light Switches</h2><button id="close">Close</button></header>
+  <div id="places"></div>
+  <label id="lens">Vertical field of view<input id="fov" type="range" min="60" max="100" step="1" value="84"><output id="degrees" for="fov">84&deg;</output></label>
+  <label id="heightctrl">Eye height<input id="eye" type="range" min="0.50" max="2.35" step="0.01" value="1.56"><output id="heightval" for="eye">1.56 m</output></label>
+  <p>Every room has a physical wall light switch beside its doorway (aim &amp; press E, click, or tap Use). All lights are pre-baked per room and door position, and OFF fixtures emit zero light.</p>
+  <footer>
+    <button id="all-on">All Lights ON</button>
+    <button id="all-off">All Lights OFF</button>
+    <button id="quality">High detail</button>
+    <button id="touch-toggle">Touch HUD</button>
+    <button id="reset">Reset doors</button>
+  </footer>
+  <details style="margin-top:8px"><summary style="cursor:pointer;font-size:12px;color:#b8c9c2">Model &amp; Sky credits</summary><p style="white-space:pre-wrap;overflow-wrap:anywhere">House 08  /  Model credits
+
+The source meshes below came from the Sweet Home 3D libraries at
+https://github.com/lurume84/SweetHome3D/tree/HEAD/3DModels
+Only mesh coordinates and faces were used. The apartment materials, proportions and fittings are custom.
+
+TV and monitor housings
+Samsung 32 inch LED TV by numroud (Nhumrod), Blend Swap, CC0.
+https://www.blendswap.com/blend/63306
+The panel was rescaled and reshaped for a 65-inch television and three desk displays, with custom mounts and finishes.
+
+Sofa reference and keyboard
+Sofa white beige and Apple iMac 2004 by Scopia. Copyright 2024 Space Mushrooms &lt;info@sweethome3d.com> and Scopia Visual Interfaces Systems, s.l. (https://www.scopia.es).
+Creative Commons Attribution 3.0 Unported, https://creativecommons.org/licenses/by/3.0/
+The earlier sofa study used the library cushions. The final v8 sofas use custom meshes fitted to the apartment photos. The keyboard shell and keys were extracted, resized and refinished.
+https://github.com/lurume84/SweetHome3D/tree/HEAD/3DModels/scopia/scopia
+
+Tower chassis and mouse bodies
+PC tower (tourPC) and Mouse (souris) by Geantick. These separate objects and their adaptations remain under Free Art License 1.3, https://artlibre.org/licence/lal/en/
+The original meshes are provided here. The adapted objects can be selected separately in Blender under Geantick. Changes include proportions, orientation and materials. The PC uses only the chassis and ports with custom gaming hardware.
+https://github.com/lurume84/SweetHome3D/tree/HEAD/3DModels/contributions/contributions
+See contributions-LICENSE.txt for the license text.
+
+living_walls_paper: made from the owner's own photos (14 and 32). Other living_walls_ textures: made by living_walls_maps.py.
+
+Objects replaced in December 2026:
+All Purpose Cleaner by Kuutti Siitonen (CC0) https://polyhaven.com/a/all_purpose_cleaner
+Anthurium Botany 01 by Rob Tuytel, Rico Cilliers (CC0) https://polyhaven.com/a/anthurium_botany_01
+Bananas by Alexander Shulha (CC0) https://polyhaven.com/a/bananas
+Bleach Bottle by James Ray Cock (CC0) https://polyhaven.com/a/bleach_bottle
+Book Encyclopedia Set 01 by John Malcolm (CC0) https://polyhaven.com/a/book_encyclopedia_set_01
+Calathea Orbifolia 01 by Rob Tuytel, Rico Cilliers (CC0) https://polyhaven.com/a/calathea_orbifolia_01
+Cardboard Box 01 by Rahul Chaudhary (CC0) https://polyhaven.com/a/cardboard_box_01
+Fern 02 by Rob Tuytel, Rico Cilliers (CC0) https://polyhaven.com/a/fern_02
+Food Apple 01 by Oliver Harries (CC0) https://polyhaven.com/a/food_apple_01
+Food Pomegranate 01 by Oliver Harries (CC0) https://polyhaven.com/a/food_pomegranate_01
+Hair Dryer Philips by BlackFenix_URS (CC BY 4.0) https://sketchfab.com/3d-models/hair-dryer-philips-8a2ffb84162a4af2ba3a6560d10bafce
+Large TP Roll by inciprocal (CC BY 4.0) https://sketchfab.com/3d-models/large-tp-roll-08e14b4618c444a2a4ad6414e73ebcc3
+Lemon by Kuutti Siitonen (CC0) https://polyhaven.com/a/lemon
+Low Poly hanging cloth 3 by -Arthur- (CC BY 4.0) https://sketchfab.com/3d-models/low-poly-hanging-cloth-3-e7b99e157e3a4a33a7d054a4542544f7
+Metal Stool 01 by Ulan Cabanilla (CC0) https://polyhaven.com/a/metal_stool_01
+Multi Cleaner Bottle by James Ray Cock (CC0) https://polyhaven.com/a/multi_cleaner_bottle
+Othonna Cerarioides by James Ray Cock, Jenelle van Heerden (CC0) https://polyhaven.com/a/othonna_cerarioides
+Pachira Aquatica 01 by Rob Tuytel, Rico Cilliers (CC0) https://polyhaven.com/a/pachira_aquatica_01
+Painted Wooden Chair 01 by Kuutti Siitonen (CC0) https://polyhaven.com/a/painted_wooden_chair_01
+Painted Wooden Chair 02 by Kirill Sannikov (CC0) https://polyhaven.com/a/painted_wooden_chair_02
+Pears Asian 01 by Amal Kumar (CC0) https://polyhaven.com/a/food_pears_asian_01
+Planter Pot Clay by Amal Kumar (CC0) https://polyhaven.com/a/planter_pot_clay
+Plastic Container by PierreB3D (CC0) https://polyhaven.com/a/plastic_container
+Plastic Crate 02 by Fabi_G (CC0) https://polyhaven.com/a/plastic_crate_02
+Potted Plant 02 by Rico Cilliers (CC0) https://polyhaven.com/a/potted_plant_02
+Potted Plant 04 by James Ray Cock (CC0) https://polyhaven.com/a/potted_plant_04
+Shrub 02 by Rico Cilliers (CC0) https://polyhaven.com/a/shrub_02
+Shrub 03 by Rico Cilliers (CC0) https://polyhaven.com/a/shrub_03
+Small Lpg Tank by Ulan Cabanilla (CC0) https://polyhaven.com/a/small_lpg_tank
+Stationery Supplies by Mateusz Sadek (CC0) https://polyhaven.com/a/stationery_supplies
+Wooden Bowl 02 by Kuutti Siitonen (CC0) https://polyhaven.com/a/wooden_bowl_02
+
+
+Deep Space Skybox: NASA/GSFC Scientific Visualization Studio #4851 (Deep Star Maps 2020 — ESA Gaia DR2 &amp; Tycho-2, Public Domain, 8192x4096).</p></details>
+</aside>
+<script src="app.js"></script>
+</body></html>

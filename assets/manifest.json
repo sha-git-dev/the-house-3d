@@ -1,0 +1,37 @@
+{
+  "modelParts": [
+    {
+      "file": "assets/model.glb.gz.0",
+      "bytes": 16777216
+    },
+    {
+      "file": "assets/model.glb.gz.1",
+      "bytes": 16777216
+    },
+    {
+      "file": "assets/model.glb.gz.2",
+      "bytes": 16322512
+    }
+  ],
+  "modelRawBytes": 130548284,
+  "light": {
+    "file": "assets/light.bin.gz",
+    "bytes": 8239421
+  },
+  "flat": {
+    "file": "assets/light_flat.webp",
+    "bytes": 14352218
+  },
+  "corner": {
+    "file": "assets/light_corner.webp",
+    "bytes": 16210416
+  },
+  "skyDesktop": {
+    "file": "assets/sky_8k.webp",
+    "bytes": 11155602
+  },
+  "skyMobile": {
+    "file": "assets/sky_4k.webp",
+    "bytes": 1750084
+  }
+}
