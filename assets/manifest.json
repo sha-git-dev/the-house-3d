@@ -9,6 +9,12 @@
       "bytes": 16168860
     }
   ],
+  "modelMobileParts": [
+    {
+      "file": "assets/model_mobile.glb.gz.0",
+      "bytes": 14427319
+    }
+  ],
   "modelRawBytes": 113683860,
   "texturesDesktop": {
     "file": "assets/textures_desktop.bin",
@@ -16,11 +22,15 @@
   },
   "texturesMobile": {
     "file": "assets/textures_mobile.bin",
-    "bytes": 1586430
+    "bytes": 3032246
   },
   "light": {
     "file": "assets/light.bin.gz",
     "bytes": 8239421
+  },
+  "lightMobile": {
+    "file": "assets/light_mobile.bin.gz",
+    "bytes": 3681461
   },
   "flat": {
     "file": "assets/light_flat.webp",
