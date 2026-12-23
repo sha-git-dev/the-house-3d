@@ -6,14 +6,18 @@
     },
     {
       "file": "assets/model.glb.gz.1",
-      "bytes": 16777216
-    },
-    {
-      "file": "assets/model.glb.gz.2",
-      "bytes": 16322512
+      "bytes": 16168860
     }
   ],
-  "modelRawBytes": 130548284,
+  "modelRawBytes": 113683860,
+  "texturesDesktop": {
+    "file": "assets/textures_desktop.bin",
+    "bytes": 16835378
+  },
+  "texturesMobile": {
+    "file": "assets/textures_mobile.bin",
+    "bytes": 1586430
+  },
   "light": {
     "file": "assets/light.bin.gz",
     "bytes": 8239421
@@ -31,7 +35,7 @@
     "bytes": 11155602
   },
   "skyMobile": {
-    "file": "assets/sky_4k.webp",
-    "bytes": 1750084
+    "file": "assets/sky_2k.webp",
+    "bytes": 379624
   }
 }
