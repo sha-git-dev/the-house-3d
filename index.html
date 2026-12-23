@@ -87,9 +87,11 @@ body:not(.playing):not(.touch) #point{display:none}
 #mobile-hud{display:none;position:fixed;inset:0;pointer-events:none;z-index:2}
 body.touch #mobile-hud{display:block}
 body.touch #help{display:none}
+body.touch button,body.touch #joy-pad{backdrop-filter:none;-webkit-backdrop-filter:none}
 #joy-pad{position:fixed;left:calc(22px + env(safe-area-inset-left));bottom:calc(24px + env(safe-area-inset-bottom));width:130px;height:130px;border-radius:50%;background:radial-gradient(circle,#ffffff18,#0d151488);border:1.5px solid #ffffff38;pointer-events:auto;touch-action:none;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
 #joy-knob{width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff6dfdd,#d8c194aa);border:1.5px solid #fff8e8cc;box-shadow:0 4px 14px #0008;pointer-events:none}
-#m-actions{position:fixed;right:calc(18px + env(safe-area-inset-right));bottom:calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:flex-end;gap:10px;pointer-events:auto}
+#m-actions{position:fixed;right:calc(18px + env(safe-area-inset-right));bottom:calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.m-btn{pointer-events:auto}
 .m-row{display:flex;gap:9px}
 .m-btn{min-width:54px;height:50px;padding:0 14px;border-radius:25px;font-size:13px;font-weight:600;border:1.5px solid #ffffff40;background:#101917c4;color:#fffefa;display:flex;align-items:center;justify-content:center;gap:5px;touch-action:manipulation}
 .m-btn:active{transform:scale(.95)}
@@ -144,7 +146,7 @@ body.touch #help{display:none}
       </div>
       <button class="m-btn" id="m-use">Use</button>
     </div>
-    <div class="m-hint">Drag right side to look &middot; Pinch to zoom &middot; Tap doors &amp; switches</div>
+    <div class="m-hint">Swipe to look &middot; Pinch to zoom &middot; Tap doors &amp; switches</div>
   </div>
 </div>
 <aside id="menu" hidden>
@@ -221,5 +223,5 @@ Wooden Bowl 02 by Kuutti Siitonen (CC0) https://polyhaven.com/a/wooden_bowl_02
 
 Deep Space Skybox: NASA/GSFC Scientific Visualization Studio #4851 (Deep Star Maps 2020 — ESA Gaia DR2 &amp; Tycho-2, Public Domain, 8192x4096).</p></details>
 </aside>
-<script src="app.js"></script>
+<script src="app.js?v=19df6935c961"></script>
 </body></html>
