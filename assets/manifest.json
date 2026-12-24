@@ -6,39 +6,43 @@
     },
     {
       "file": "assets/model.glb.gz.1",
-      "bytes": 16115123
+      "bytes": 16777216
+    },
+    {
+      "file": "assets/model.glb.gz.2",
+      "bytes": 3573154
     }
   ],
   "modelMobileParts": [
     {
       "file": "assets/model_mobile.glb.gz.0",
-      "bytes": 14411674
+      "bytes": 16303289
     }
   ],
-  "modelRawBytes": 113292456,
+  "modelRawBytes": 121183768,
   "texturesDesktop": {
     "file": "assets/textures_desktop.bin",
-    "bytes": 17059228
+    "bytes": 17561694
   },
   "texturesMobile": {
     "file": "assets/textures_mobile.bin",
-    "bytes": 3174606
+    "bytes": 3447268
   },
   "light": {
     "file": "assets/light.bin.gz",
-    "bytes": 8706281
+    "bytes": 9239715
   },
   "lightMobile": {
     "file": "assets/light_mobile.bin.gz",
-    "bytes": 4163994
+    "bytes": 4282482
   },
   "flat": {
     "file": "assets/light_flat.webp",
-    "bytes": 16300506
+    "bytes": 15997862
   },
   "corner": {
     "file": "assets/light_corner.webp",
-    "bytes": 18987932
+    "bytes": 21061426
   },
   "skyDesktop": {
     "file": "assets/sky_8k.webp",
