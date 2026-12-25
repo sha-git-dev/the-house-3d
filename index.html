@@ -81,6 +81,10 @@ body.touch .mouse-only,body:not(.touch) .touch-only{display:none}
 #menu footer button{flex:1;min-width:95px;font-size:12.5px;padding:8px 8px}
 #lens,#heightctrl{display:flex;gap:10px;align-items:center;font-size:12.5px;border-top:1px solid #ffffff24;padding-top:9px;margin:10px 0 6px}
 #heightctrl{border-top:none;padding-top:0;margin:0 0 6px}
+#detail{display:flex;gap:5px;align-items:center;font-size:12.5px}
+#detail span{margin-right:5px}
+#detail button{flex:1;font-size:12.5px;padding:7px 8px;border-color:#ffffff24}
+#detail button[aria-pressed=true]{color:#151916;background:#f9e5bf}
 #degrees,#heightval{min-width:46px;text-align:right;font-variant-numeric:tabular-nums}
 #fov,#eye{flex:1;min-width:40px;accent-color:#f9e5bf}
 #top,#help,#controls{transition:opacity .4s}
@@ -176,12 +180,14 @@ body.touch button,body.touch #joy-pad{backdrop-filter:none;-webkit-backdrop-filt
   <div id="places"></div>
   <label id="lens">Vertical field of view<input id="fov" type="range" min="60" max="100" step="1" value="84"><output id="degrees" for="fov">84&deg;</output></label>
   <label id="heightctrl">Eye height<input id="eye" type="range" min="0.50" max="2.35" step="0.01" value="1.56"><output id="heightval" for="eye">1.56 m</output></label>
+  <div id="detail"><span>Detail</span><button id="detail-light">Light</button><button id="detail-medium">Medium</button><button id="detail-high">High</button></div>
+  <p class="detail-note">Light opens on any phone. High is for computers. Changing it opens the house again where you stand.</p>
   <p class="keys mouse-only"><b>Use</b> <kbd>E</kbd> or click: switches, doors, the breaker, the insect lamp, the TV and everything one can sit or lie on. <kbd>C</kbd> turns over between sitting and lying, <kbd>W</kbd> or <kbd>Space</kbd> gets up.<br><b>TV</b> aim at it: the wheel sets the volume, <kbd>N</kbd> plays the next song.<br><b>Move</b> <kbd>Shift</kbd> run, <kbd>Space</kbd> jump (also onto furniture), <kbd>C</kbd> crouch, <kbd>Q</kbd> <kbd>Z</kbd> eye height.<br><b>Fly</b> <kbd>G</kbd>: through walls, wherever you look. <kbd>Shift</kbd> very fast, <kbd>Space</kbd> up, <kbd>C</kbd> down, <kbd>G</kbd> back on your feet.<br><b>Light</b> <kbd>L</kbd> this room, <kbd>K</kbd> all, <kbd>F</kbd> flashlight.</p>
   <p class="keys touch-only"><b>Use</b> tap a door, a switch, the TV, the insect lamp, a chair or a bed.<br><b>Get up</b> push the stick, or press Stand up.<br><b>Fly</b> goes through walls, wherever you look; the stick at its edge is very fast.<br><b>TV</b> the bar that appears sets the volume and plays the next song.</p>
   <footer>
     <button id="all-on">All Lights ON</button>
     <button id="all-off">All Lights OFF</button>
-    <button id="quality">High detail</button><button id="fly">Fly</button><button id="sound">Sound: on</button>
+    <button id="quality">Mirrors</button><button id="fly">Fly</button><button id="sound">Sound: on</button>
     <button id="touch-toggle">Touch HUD</button>
     <button id="reset">Reset doors</button>
   </footer>
@@ -256,5 +262,5 @@ Hums, wind and clock ticks are made in sound.mjs.
 
 Deep Space Skybox: NASA/GSFC Scientific Visualization Studio #4851 (Deep Star Maps 2020 — ESA Gaia DR2 &amp; Tycho-2, Public Domain, 8192x4096).</p></details>
 </aside>
-<script src="app.js?v=71781a99d706"></script>
+<script src="app.js?v=7ec7d905daca"></script>
 </body></html>

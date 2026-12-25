@@ -1,30 +1,18 @@
 {
   "modelParts": [
     {
-      "file": "assets/model.glb.gz.0?v=7b46def24b",
+      "file": "assets/model.glb.gz.0?v=2f09c06cb8",
       "bytes": 16777216
     },
     {
-      "file": "assets/model.glb.gz.1?v=1f3325dbbf",
-      "bytes": 16777216
-    },
-    {
-      "file": "assets/model.glb.gz.2?v=838321ef2e",
-      "bytes": 16777216
-    },
-    {
-      "file": "assets/model.glb.gz.3?v=780e4f2b0f",
-      "bytes": 338112
+      "file": "assets/model.glb.gz.1?v=3092baa445",
+      "bytes": 588239
     }
   ],
   "modelMobileParts": [
     {
-      "file": "assets/model_mobile.glb.gz.0?v=0811bdd52b",
-      "bytes": 16777216
-    },
-    {
-      "file": "assets/model_mobile.glb.gz.1?v=995f13f26a",
-      "bytes": 1190165
+      "file": "assets/model_mobile.glb.gz.0?v=3bdc54eef5",
+      "bytes": 9900473
     }
   ],
   "modelRawBytes": 134298368,
@@ -37,12 +25,12 @@
     "bytes": 3755038
   },
   "light": {
-    "file": "assets/light.bin.gz?v=fd3c1c83dc",
-    "bytes": 10880180
+    "file": "assets/light.bin.gz?v=71711c2154",
+    "bytes": 7700194
   },
   "lightMobile": {
-    "file": "assets/light_mobile.bin.gz?v=50b21dd273",
-    "bytes": 5554082
+    "file": "assets/light_mobile.bin.gz?v=829cb54ee9",
+    "bytes": 4588823
   },
   "flat": {
     "file": "assets/light_flat.webp?v=8f3c7344ab",
@@ -53,8 +41,8 @@
     "bytes": 36298438
   },
   "cornerMobile": {
-    "file": "assets/light_corner_mobile.webp?v=732761582d",
-    "bytes": 9817112
+    "file": "assets/light_corner_mobile.webp?v=c8db2f59f6",
+    "bytes": 10068780
   },
   "skyDesktop": {
     "file": "assets/sky_8k.webp?v=60540c424f",
@@ -63,5 +51,43 @@
   "skyMobile": {
     "file": "assets/sky_2k.webp?v=a2bbe8537f",
     "bytes": 379624
+  },
+  "lite": {
+    "model": [
+      {
+        "file": "assets/model_lite.glb.gz.0?v=3a7d10c3e5",
+        "bytes": 6676255
+      }
+    ],
+    "light": {
+      "file": "assets/light_lite.bin.gz?v=b5fa33d554",
+      "bytes": 2019768
+    },
+    "flat": {
+      "file": "assets/light_lite_flat.webp?v=8d89f6d672",
+      "bytes": 8747814
+    },
+    "corner": {
+      "file": "assets/light_lite_corner.webp?v=7259754b37",
+      "bytes": 5789626
+    },
+    "textures": {
+      "file": "assets/textures_lite.bin?v=d33318fe0c",
+      "bytes": 256096
+    },
+    "paint": [
+      {
+        "file": "assets/paint_small.webp?v=8a009d2836",
+        "bytes": 588864,
+        "side": 128,
+        "count": 242
+      },
+      {
+        "file": "assets/paint_big.webp?v=ed9e8244d1",
+        "bytes": 426672,
+        "side": 512,
+        "count": 24
+      }
+    ]
   }
 }
