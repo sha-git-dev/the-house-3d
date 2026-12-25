@@ -26,14 +26,14 @@ THE SOFTWARE.
 <meta name="theme-color" content="#020308">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230c1211'/><path d='M12 31L32 14l20 17v21H38V38H26v14H12z' fill='%23f5d99f'/></svg>">
 <title>The House &middot; Interactive 3D Walkthrough</title>
-<meta name="description" content="Walk through a photorealistic 3D apartment suspended in deep space, with real baked lighting, working doors, wall light switches, mirrors and flashlight.">
+<meta name="description" content="Walk through a photorealistic 3D apartment at night, with real baked lighting, working doors, wall light switches, mirrors, a TV and a flashlight.">
 <meta property="og:title" content="The House &middot; Interactive 3D Walkthrough">
-<meta property="og:description" content="Explore the furnished apartment in 3D on desktop or mobile &mdash; working doors, per-room wall light switches, flashlight and NASA Gaia stars outside.">
+<meta property="og:description" content="Explore the furnished apartment in 3D on desktop or mobile &mdash; working doors, per-room wall light switches, a TV, a flashlight, and the countryside under NASA Gaia stars outside.">
 <meta property="og:image" content="https://sha-git-dev.github.io/the-house-3d/cover.jpg">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 html,body{margin:0;padding:0;width:100%;height:100%;height:100dvh;overflow:hidden;background:#020308;color:#fffefa;font:15px "Segoe UI",system-ui,-apple-system,sans-serif;overscroll-behavior:none}
 canvas,#cover{width:100vw;height:100vh;height:100dvh;display:block;position:fixed;inset:0}
 canvas{outline:none;touch-action:none}
@@ -52,7 +52,7 @@ canvas{outline:none;touch-action:none}
 small{font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:600;color:#faf5e4}
 h1{font:30px Georgia,serif;margin:6px 0}
 #controls{right:calc(20px + env(safe-area-inset-right));top:calc(20px + env(safe-area-inset-top));display:flex;gap:8px;pointer-events:auto;z-index:2}
-button{border:1px solid #ffffff52;color:inherit;cursor:pointer;border-radius:8px;background:#131a18b8;font:inherit;padding:9px 14px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+button{touch-action:manipulation;border:1px solid #ffffff52;color:inherit;cursor:pointer;border-radius:8px;background:#131a18b8;font:inherit;padding:9px 14px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 @media(hover:hover){button:hover{background:#fff3df;color:#162620}}
 button:focus-visible{outline:2px solid #f5d99f;outline-offset:1px}
 #point,#help,#action{left:50%;transform:translateX(-50%)}
@@ -66,6 +66,10 @@ kbd{font:600 12px "Segoe UI",system-ui;letter-spacing:1px;padding:2px 6px;margin
 #menu header{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
 #menu h2{font:21px Georgia,serif;margin:0}
 #menu p{font-size:11.5px;line-height:1.42;color:#c2d0ca;margin:6px 0 8px}
+#menu p.keys{line-height:1.75}
+#menu p.keys b{color:#fffefa;margin-right:4px}
+#menu p.keys kbd{font-size:10.5px;padding:1px 5px;margin:0}
+body.touch .mouse-only,body:not(.touch) .touch-only{display:none}
 #places{display:grid;grid-template-columns:1fr 1fr;gap:5px}
 .place-row{display:flex;gap:3px;align-items:stretch}
 .place-row .jump{flex:1;text-align:left;font-size:12.5px;border-color:#ffffff19;padding:7px 7px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -83,6 +87,10 @@ kbd{font:600 12px "Segoe UI",system-ui;letter-spacing:1px;padding:2px 6px;margin
 .quiet #help,.quiet #controls,.quiet #top{opacity:0}
 body:not(.playing):not(.touch) #point{display:none}
 
+/* Fingers need 44 px everywhere, also in the menu. */
+body.touch button{min-height:44px}
+body.touch .place-row .sw{min-width:44px}
+
 /* Mobile Touch Controls */
 #mobile-hud{display:none;position:fixed;inset:0;pointer-events:none;z-index:2}
 body.touch #mobile-hud{display:block}
@@ -93,10 +101,13 @@ body.touch button,body.touch #joy-pad{backdrop-filter:none;-webkit-backdrop-filt
 #m-actions{position:fixed;right:calc(18px + env(safe-area-inset-right));bottom:calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:flex-end;gap:10px}
 .m-btn{pointer-events:auto}
 .m-row{display:flex;gap:9px}
-.m-btn{min-width:54px;height:50px;padding:0 14px;border-radius:25px;font-size:13px;font-weight:600;border:1.5px solid #ffffff40;background:#101917c4;color:#fffefa;display:flex;align-items:center;justify-content:center;gap:5px;touch-action:manipulation}
+.m-btn{min-width:54px;height:50px;padding:0 14px;border-radius:25px;font-size:13px;font-weight:600;border:1.5px solid #ffffff40;background:#101917c4;color:#fffefa;display:flex;align-items:center;justify-content:center;gap:5px;touch-action:none}
+.m-btn:disabled{opacity:.4}
 .m-btn:active{transform:scale(.95)}
 .m-btn.active{background:#f5d99fe0;color:#141b18;border-color:#fff5d6}
 #m-use{min-width:112px;height:52px;font-size:14px;background:#131f1dd4}
+#m-jump{height:52px;min-width:76px}
+#m-crouch{min-width:78px}
 #m-use.ready-sw{background:#ffd97de8;color:#141a17;border-color:#fff4c9;box-shadow:0 0 18px #ffbe4a66}
 #m-use.ready-door{background:#fff5e0e8;color:#141a17;border-color:#ffffff;box-shadow:0 0 16px #ffffff55}
 .m-hint{position:fixed;bottom:calc(8px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);font-size:11px;color:#ffffff8c;letter-spacing:.3px;pointer-events:none;white-space:nowrap}
@@ -109,22 +120,29 @@ body.touch button,body.touch #joy-pad{backdrop-filter:none;-webkit-backdrop-filt
   #places{grid-template-columns:1fr}
 }
 @media(max-width:520px){
+  /* narrow: short buttons, so the room's name has its own side */
+  .long{display:none}
+  #fullscreen{font-size:0!important;width:44px;padding:0!important}
+  #fullscreen::before{content:"\26F6";font-size:20px}
   #joy-pad{width:112px;height:112px;left:calc(16px + env(safe-area-inset-left));bottom:calc(30px + env(safe-area-inset-bottom))}
   #joy-knob{width:46px;height:46px}
   #m-actions{right:calc(14px + env(safe-area-inset-right));bottom:calc(30px + env(safe-area-inset-bottom));gap:8px}
   .m-row{display:grid;grid-template-columns:1fr 1fr;gap:7px}
   .m-btn{min-width:76px;height:44px;padding:0 10px;font-size:12.5px}
-  #m-crouch{grid-column:2}
-  #m-use{width:100%;height:46px;font-size:13.5px}
+  .m-row.m-main{grid-template-columns:1fr 1.25fr}
+  #m-use,#m-jump{width:100%;height:46px;font-size:13px}
+  #m-use{min-width:88px}
   .m-hint{font-size:10.5px;bottom:calc(8px + env(safe-area-inset-bottom))}
 }
 @media(max-height:460px){
-  #joy-pad{width:108px;height:108px;bottom:14px;left:calc(14px + env(safe-area-inset-left))}
+  #joy-pad{width:108px;height:108px;bottom:calc(14px + env(safe-area-inset-bottom));left:calc(14px + env(safe-area-inset-left))}
   #joy-knob{width:44px;height:44px}
-  #m-actions{bottom:14px;right:calc(14px + env(safe-area-inset-right));gap:7px}
-  .m-btn{height:42px;min-width:48px;font-size:12px}
+  #m-actions{bottom:calc(14px + env(safe-area-inset-bottom));right:calc(14px + env(safe-area-inset-right));gap:7px}
+  .m-btn{height:44px;min-width:48px;font-size:12px}
   #m-use{height:44px;min-width:96px}
+  #m-jump{height:44px}
   .m-hint{display:none}
+  #action{top:58%}
 }
 </style></head><body>
 <canvas id="screen" tabindex="0" aria-label="Apartment walkthrough"></canvas>
@@ -132,21 +150,25 @@ body.touch button,body.touch #joy-pad{backdrop-filter:none;-webkit-backdrop-filt
 <div id="loader"><div class="card"><small>Interactive 3D Walkthrough</small><h2>The House</h2><div id="status">Opening the house&hellip;</div><div class="track"><div id="bar"></div></div><div class="meta"><span>Desktop &amp; Mobile WebGL2</span><span id="pct">0%</span></div></div></div>
 <div id="ui" hidden>
   <div id="top"><small>House &nbsp; / &nbsp; RT Space</small><h1 id="room"></h1></div>
-  <div id="controls"><button id="fullscreen" title="Fullscreen">Fullscreen</button><button id="rooms">Rooms &amp; Lights</button></div>
+  <div id="controls"><button id="fullscreen" title="Fullscreen" aria-label="Fullscreen">Fullscreen</button><button id="rooms">Rooms<span class="long"> &amp; Lights</span></button></div>
   <div id="point"></div>
   <div id="action" hidden></div>
-  <div id="help"><span id="start">Click to look around</span><span><kbd>WASD</kbd>Move</span><span><kbd>RMB</kbd>/<kbd>V</kbd>/Wheel Zoom</span><span><kbd>Q</kbd><kbd>Z</kbd>Height</span><span><kbd>E</kbd>/Click Switch &amp; Door</span><span><kbd>L</kbd>Room Light</span><span><kbd>F</kbd>Flashlight</span><span><kbd>M</kbd>Rooms</span></div>
+  <div id="help"><span id="start">Click to look around</span><span><kbd>WASD</kbd>Move</span><span><kbd>Space</kbd>Jump</span><span><kbd>E</kbd>/Click Use, sit, lie down</span><span><kbd>RMB</kbd>/Wheel Zoom</span><span><kbd>F</kbd>Flashlight</span><span><kbd>L</kbd>Room light</span><span><kbd>G</kbd>Fly</span><span><kbd>M</kbd>Rooms &amp; help</span></div>
   <div id="mobile-hud">
     <div id="joy-pad"><div id="joy-knob"></div></div>
     <div id="m-actions">
       <div class="m-row">
+        <button class="m-btn" id="m-fly" title="Fly through everything">Fly</button>
         <button class="m-btn" id="m-crouch" title="Crouch">Crouch</button>
         <button class="m-btn" id="m-light" title="Room light">&#x1F4A1; Light</button>
         <button class="m-btn" id="m-flash" title="Flashlight">&#x1F526; Flash</button>
       </div>
-      <button class="m-btn" id="m-use">Use</button>
+      <div class="m-row m-main">
+        <button class="m-btn" id="m-jump" title="Jump">Jump</button>
+        <button class="m-btn" id="m-use">Use</button>
+      </div>
     </div>
-    <div class="m-hint">Swipe to look &middot; Pinch to zoom &middot; Tap doors &amp; switches</div>
+    <div class="m-hint">Swipe to look &middot; Pinch to zoom &middot; Tap to use, sit or lie down</div>
   </div>
 </div>
 <aside id="menu" hidden>
@@ -154,11 +176,12 @@ body.touch button,body.touch #joy-pad{backdrop-filter:none;-webkit-backdrop-filt
   <div id="places"></div>
   <label id="lens">Vertical field of view<input id="fov" type="range" min="60" max="100" step="1" value="84"><output id="degrees" for="fov">84&deg;</output></label>
   <label id="heightctrl">Eye height<input id="eye" type="range" min="0.50" max="2.35" step="0.01" value="1.56"><output id="heightval" for="eye">1.56 m</output></label>
-  <p>Every room has a physical wall light switch beside its doorway (aim &amp; press E, click, or tap Use). All lights are pre-baked per room and door position, and OFF fixtures emit zero light.</p>
+  <p class="keys mouse-only"><b>Use</b> <kbd>E</kbd> or click: switches, doors, the breaker, the insect lamp, the TV and everything one can sit or lie on. <kbd>C</kbd> turns over between sitting and lying, <kbd>W</kbd> or <kbd>Space</kbd> gets up.<br><b>TV</b> aim at it: the wheel sets the volume, <kbd>N</kbd> plays the next song.<br><b>Move</b> <kbd>Shift</kbd> run, <kbd>Space</kbd> jump (also onto furniture), <kbd>C</kbd> crouch, <kbd>Q</kbd> <kbd>Z</kbd> eye height.<br><b>Fly</b> <kbd>G</kbd>: through walls, wherever you look. <kbd>Shift</kbd> very fast, <kbd>Space</kbd> up, <kbd>C</kbd> down, <kbd>G</kbd> back on your feet.<br><b>Light</b> <kbd>L</kbd> this room, <kbd>K</kbd> all, <kbd>F</kbd> flashlight.</p>
+  <p class="keys touch-only"><b>Use</b> tap a door, a switch, the TV, the insect lamp, a chair or a bed.<br><b>Get up</b> push the stick, or press Stand up.<br><b>Fly</b> goes through walls, wherever you look; the stick at its edge is very fast.<br><b>TV</b> the bar that appears sets the volume and plays the next song.</p>
   <footer>
     <button id="all-on">All Lights ON</button>
     <button id="all-off">All Lights OFF</button>
-    <button id="quality">High detail</button>
+    <button id="quality">High detail</button><button id="fly">Fly</button><button id="sound">Sound: on</button>
     <button id="touch-toggle">Touch HUD</button>
     <button id="reset">Reset doors</button>
   </footer>
@@ -195,9 +218,11 @@ Bleach Bottle by James Ray Cock (CC0) https://polyhaven.com/a/bleach_bottle
 Book Encyclopedia Set 01 by John Malcolm (CC0) https://polyhaven.com/a/book_encyclopedia_set_01
 Calathea Orbifolia 01 by Rob Tuytel, Rico Cilliers (CC0) https://polyhaven.com/a/calathea_orbifolia_01
 Cardboard Box 01 by Rahul Chaudhary (CC0) https://polyhaven.com/a/cardboard_box_01
+Executive Chair by lintovattoly (CC BY 4.0) https://sketchfab.com/3d-models/executive-chair-50afc36587134a8aa9ca5445ebc07dc6
 Fern 02 by Rob Tuytel, Rico Cilliers (CC0) https://polyhaven.com/a/fern_02
 Food Apple 01 by Oliver Harries (CC0) https://polyhaven.com/a/food_apple_01
 Food Pomegranate 01 by Oliver Harries (CC0) https://polyhaven.com/a/food_pomegranate_01
+Gaming Chair by Karlos (CC BY 4.0) https://sketchfab.com/3d-models/gaming-chair-free-download-bcb13eb7ef9e4c3c9499aacff6c79757
 Hair Dryer Philips by BlackFenix_URS (CC BY 4.0) https://sketchfab.com/3d-models/hair-dryer-philips-8a2ffb84162a4af2ba3a6560d10bafce
 Large TP Roll by inciprocal (CC BY 4.0) https://sketchfab.com/3d-models/large-tp-roll-08e14b4618c444a2a4ad6414e73ebcc3
 Lemon by Kuutti Siitonen (CC0) https://polyhaven.com/a/lemon
@@ -221,7 +246,15 @@ Stationery Supplies by Mateusz Sadek (CC0) https://polyhaven.com/a/stationery_su
 Wooden Bowl 02 by Kuutti Siitonen (CC0) https://polyhaven.com/a/wooden_bowl_02
 
 
+Sound recordings, all CC0 (public domain):
+RPG sounds by Kenney (kenney.nl), via opengameart.org/content/50-rpg-sound-effects
+Door Open, Door Close Set by qubodup, opengameart.org/content/door-open-door-close-set
+100 CC0 metal and wood SFX by rubberduck, opengameart.org/content/100-cc0-metal-and-wood-sfx
+Different steps on wood, stone, leaves, gravel and mud by [kdd], opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud
+Hums, wind and clock ticks are made in sound.mjs.
+
+
 Deep Space Skybox: NASA/GSFC Scientific Visualization Studio #4851 (Deep Star Maps 2020 — ESA Gaia DR2 &amp; Tycho-2, Public Domain, 8192x4096).</p></details>
 </aside>
-<script src="app.js?v=9b1653e60576"></script>
+<script src="app.js?v=71781a99d706"></script>
 </body></html>

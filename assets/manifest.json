@@ -1,55 +1,67 @@
 {
   "modelParts": [
     {
-      "file": "assets/model.glb.gz.0",
+      "file": "assets/model.glb.gz.0?v=7b46def24b",
       "bytes": 16777216
     },
     {
-      "file": "assets/model.glb.gz.1",
+      "file": "assets/model.glb.gz.1?v=1f3325dbbf",
       "bytes": 16777216
     },
     {
-      "file": "assets/model.glb.gz.2",
-      "bytes": 3573154
+      "file": "assets/model.glb.gz.2?v=838321ef2e",
+      "bytes": 16777216
+    },
+    {
+      "file": "assets/model.glb.gz.3?v=780e4f2b0f",
+      "bytes": 338112
     }
   ],
   "modelMobileParts": [
     {
-      "file": "assets/model_mobile.glb.gz.0",
-      "bytes": 16303289
+      "file": "assets/model_mobile.glb.gz.0?v=0811bdd52b",
+      "bytes": 16777216
+    },
+    {
+      "file": "assets/model_mobile.glb.gz.1?v=995f13f26a",
+      "bytes": 1190165
     }
   ],
-  "modelRawBytes": 121183768,
+  "modelRawBytes": 134298368,
   "texturesDesktop": {
-    "file": "assets/textures_desktop.bin",
-    "bytes": 17561694
+    "file": "assets/textures_desktop.bin?v=e1b7fb97dc",
+    "bytes": 18220238
   },
   "texturesMobile": {
-    "file": "assets/textures_mobile.bin",
-    "bytes": 3447268
+    "file": "assets/textures_mobile.bin?v=d526b7b67f",
+    "bytes": 3755038
   },
   "light": {
-    "file": "assets/light.bin.gz",
-    "bytes": 9239715
+    "file": "assets/light.bin.gz?v=fd3c1c83dc",
+    "bytes": 10880180
   },
   "lightMobile": {
-    "file": "assets/light_mobile.bin.gz",
-    "bytes": 4282482
+    "file": "assets/light_mobile.bin.gz?v=50b21dd273",
+    "bytes": 5554082
   },
   "flat": {
-    "file": "assets/light_flat.webp",
-    "bytes": 15997862
+    "file": "assets/light_flat.webp?v=8f3c7344ab",
+    "bytes": 20329338
   },
   "corner": {
-    "file": "assets/light_corner.webp",
-    "bytes": 21061426
+    "file": "assets/light_corner.webp?v=99f38af6d6",
+    "bytes": 36298438
+  },
+  "cornerMobile": {
+    "file": "assets/light_corner_mobile.webp?v=732761582d",
+    "bytes": 9817112
   },
   "skyDesktop": {
-    "file": "assets/sky_8k.webp",
+    "file": "assets/sky_8k.webp?v=60540c424f",
     "bytes": 11155602
   },
   "skyMobile": {
-    "file": "assets/sky_2k.webp",
+    "file": "assets/sky_2k.webp?v=a2bbe8537f",
     "bytes": 379624
   }
 }
