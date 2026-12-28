@@ -6,7 +6,7 @@ Interactive 3D first-person walkthrough with pre-baked per-room & per-door light
 
 ## Detail
 
-Light (25 MB, default on phones and headsets), Medium (49 MB) and High (111 MB, default on computers with a graphics card). Change it in the menu, or with `?detail=light`, `?detail=medium` or `?detail=high`.
+Light (48 MB, default on phones), Medium (57 MB, default on computers without a strong graphics card) and High (111 MB, default on computers with one). Change it in the menu, or with `?detail=light`, `?detail=medium` or `?detail=high`. A headset always gets its own level (57 MB).
 
 ## VR
 
@@ -22,4 +22,4 @@ Open the page in the browser of a headset (made for the Meta Quest 2) and press 
 | X | fly |
 | Y | rooms, lights, settings and help |
 
-Bare hands work too: pinch to use what you point at, pinch towards the floor to go there, pinch into the air with the left hand for the menu. Mirrors and the TV picture stay off in VR.
+Bare hands work too: pinch to use what you point at, pinch towards the floor to go there, pinch into the air with the left hand for the menu. The TV picture stays off in VR.
